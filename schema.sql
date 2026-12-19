@@ -52,6 +52,27 @@ $$
   END;
 $$;
 
+-- User Trigger
+CREATE TRIGGER users_set_updated_at
+BEFORE UPDATE 
+ON users
+FOR EACH ROW
+EXECUTE FUNCTION set_updated_at();
+
+-- Events Trigger
+CREATE TRIGGER events_set_updated_at
+BEFORE UPDATE
+ON events
+FOR EACH ROW
+EXECUTE FUNCTION set_updated_at();
+
+-- Bookings Trigger
+CREATE TRIGGER set_bookings_updated_at
+BEFORE UPDATE
+ON bookings
+FOR EACH ROW
+EXECUTE FUNCTION set_updated_at();
+
 -- prevent_self_booking
 CREATE FUNCTION prevent_self_booking()
 RETURNS TRIGGER
@@ -73,28 +94,7 @@ $$
     END IF;
     RETURN NEW;
   END;
-$$
-
--- User Trigger
-CREATE TRIGGER users_set_updated_at
-BEFORE UPDATE 
-ON users
-FOR EACH ROW
-EXECUTE FUNCTION set_updated_at();
-
--- Events Trigger
-CREATE TRIGGER events_set_updated_at
-BEFORE UPDATE
-ON events
-FOR EACH ROW
-EXECUTE FUNCTION set_updated_at();
-
--- Bookings Trigger
-CREATE TRIGGER set_bookings_updated_at
-BEFORE UPDATE
-ON bookings
-FOR EACH ROW
-EXECUTE FUNCTION set_updated_at();
+$$;
 
 -- Organizer Trigger
 CREATE TRIGGER bookings_prevent_self_booking

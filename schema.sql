@@ -52,6 +52,29 @@ $$
   END;
 $$;
 
+-- prevent_self_booking
+CREATE FUNCTION prevent_self_booking()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS
+$$
+  BEGIN
+    IF EXISTS(
+      SELECT 
+        1
+      FROM 
+        events
+      WHERE 
+        id = NEW.event_id
+      AND
+        organizer_id = NEW.attendee_id
+    ) THEN
+      RAISE EXCEPTION 'An organizer cannot book tickets for their own event.';
+    END IF;
+    RETURN NEW;
+  END;
+$$
+
 -- User Trigger
 CREATE TRIGGER users_set_updated_at
 BEFORE UPDATE 
@@ -72,6 +95,13 @@ BEFORE UPDATE
 ON bookings
 FOR EACH ROW
 EXECUTE FUNCTION set_updated_at();
+
+-- Organizer Trigger
+CREATE TRIGGER bookings_prevent_self_booking
+BEFORE INSERT
+ON bookings
+FOR EACH ROW
+EXECUTE FUNCTION prevent_self_booking();
 
 -- Insert User
 INSERT INTO users (id, name, email, password_hash, role)

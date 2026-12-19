@@ -136,6 +136,15 @@ The result is sorted by revenue (highest first), then by event ID.
 - Use of INNER JOIN, NOT EXISTS, WHERE, GROUP BY, HAVING, COUNT and SUM
 - Queries tested in PostgreSQL against the sample dataset (5 users, 7 events, 15 bookings)
 
+## Files
+
+- `queries.sql`: the four SQL reports
+    1. Booking history (`INNER JOIN` across all three tables)
+    2. Events with no booking history (`NOT EXISTS`)
+    3. Available tech events (`WHERE`, `AND`, `ORDER BY`)
+    4. Ticket sales and revenue (`GROUP BY`, `HAVING`, `COUNT`, `SUM`)
+     <!-- - `schema.sql`: table definitions, triggers, and sample data (run this first, then `queries.sql`) -->
+
 ## Viva Video
 
 <paste your Google Drive or YouTube viva link here>

@@ -143,7 +143,7 @@ The result is sorted by revenue (highest first), then by event ID.
     2. Events with no booking history (`NOT EXISTS`)
     3. Available tech events (`WHERE`, `AND`, `ORDER BY`)
     4. Ticket sales and revenue (`GROUP BY`, `HAVING`, `COUNT`, `SUM`)
-     <!-- - `schema.sql`: table definitions, triggers, and sample data (run this first, then `queries.sql`) -->
+    - `schema.sql`: table definitions, triggers, and sample data (run this first, then `queries.sql`)
 
 ## Viva Video
 

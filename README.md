@@ -6,11 +6,11 @@ EventHive is a PostgreSQL database for an event and ticket booking platform. Org
 
 ## 🔗 Important Links
 
-| Item              | Link                                                        |
-| ----------------- | ----------------------------------------------------------- |
-| GitHub Repository | https://github.com/AbrarulRhythm/level2-assignment-03       |
-| ERD               | https://drawsql.app/teams/abrarul-rhythm/diagrams/eventhive |
-| Viva Video        | https://youtu.be/vTc3f7fBDz4?si=cZXZ_fKunekrr-LU            |
+| Item              | Link                                                                |
+| ----------------- | ------------------------------------------------------------------- |
+| GitHub Repository | https://github.com/AbrarulRhythm/level2-assignment-03               |
+| ERD               | https://drawsql.app/teams/abrarul-rhythm/diagrams/eventhive         |
+| Viva Video        | https://youtube.com/playlist?list=PLFM3ANNl4GWI&si=xrl5BlaWQTvl6pm2 |
 
 ## Design Considerations
 
@@ -147,7 +147,7 @@ The result is sorted by revenue (highest first), then by event ID.
 
 ## Viva Video
 
-<paste your Google Drive or YouTube viva link here>
+https://youtube.com/playlist?list=PLFM3ANNl4GWI&si=xrl5BlaWQTvl6pm2
 
 ## Conclusion
 
